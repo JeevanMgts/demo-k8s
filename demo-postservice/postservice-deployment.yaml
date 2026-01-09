@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: demo-postservice
+  namespace: demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: demo-postservice
+  template:
+    metadata:
+      labels:
+        app: demo-postservice
+    spec:
+      imagePullSecrets:
+        - name: ghcr-secret
+      containers:
+        - name: demo-postservice
+          image: ghcr.io/jeevanmgts/demo-postservice:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080
+          env:
+            - name: USERSERVICE_BASE_URL
+              value: http://demo-userservice:8080
